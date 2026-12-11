@@ -21,6 +21,27 @@
 <link rel="stylesheet" href="assets/css/style.css?v=20261023-deck" />
 <style>
   .hero h1 { font-size: clamp(2rem, 5.2vw, 4.75rem); }
+  .hero-proof { display:flex; flex-wrap:wrap; gap:.75rem 1.25rem; padding:0; margin:1.55rem 0 0; list-style:none; }
+  .hero-proof li { flex:1 1 7rem; max-width:9rem; border-top:1px solid var(--line); padding-top:.45rem; font-size:.78rem; line-height:1.4; }
+  .hero-proof strong { display:block; font-size:1.55rem; line-height:1.15; color:var(--blue); }
+  .featured-work { padding-bottom:0; }
+  .featured-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+  .featured-tile { display:flex; flex-direction:column; align-items:flex-start; gap:.8rem; border:1px solid var(--line); border-radius:16px; padding:clamp(1rem,2.4vw,2rem); background:var(--cyan); }
+  .featured-tile:nth-child(2) { background:var(--yellow); }
+  .featured-tile:nth-child(3) { background:var(--pink); }
+  .featured-tile h3 { font-size:clamp(1.35rem,2.15vw,2rem); }
+  .featured-tile .btn { margin-top:auto; text-align:center; }
+  .featured-tile p { font-size:.9rem; }
+  .work-materials { padding-top:2rem; }
+  .work-materials .section-title { margin-bottom:1.25rem; }
+  .work-sheet { max-width:48rem; background:var(--yellow); border:1px solid var(--line); border-radius:16px; padding:clamp(1rem,2.6vw,2rem); }
+  .work-sheet summary { cursor:pointer; font-weight:800; }
+  .work-sheet summary:focus-visible { outline:3px solid var(--blue); outline-offset:4px; }
+  .work-sheet ol { padding-left:1.25rem; }
+  .work-sheet li + li { margin-top:.4rem; }
+  .work-sheet a { display:inline-block; font-weight:800; }
+  @media (max-width:760px) { .featured-grid { grid-template-columns:1fr; } }
+  @media (max-width:380px) { .hero-proof { gap:.6rem; } .hero-proof li { flex-basis:5rem; } }
 </style>
 </head>
 <body>
@@ -47,8 +68,13 @@
       <div class="hero-inner">
         <span class="eyebrow">АЛЕКСАНДРА ГУЛЯЕВА / LEARNING &amp; DEVELOPMENT</span>
         <h1>L&amp;D</h1>
-        <p class="subtitle">Проектирую обучение и развитие сотрудников.<br>Соединяю методологию, дизайн и AI — от первой структуры до готового продукта.</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="#projects">Посмотреть работы <span>↘</span></a><a class="btn" href="https://t.me/etosashenka">Обсудить проект ↗</a></div>
+        <p class="subtitle">Проектирую обучение для бизнеса: помогаю новичкам быстрее включаться в работу, а командам — отрабатывать сложные ситуации.</p>
+        <ul class="hero-proof" aria-label="Опыт и результаты">
+          <li><strong>20+</strong> запущенных курсов</li>
+          <li><strong>+15%</strong> к доходимости программы адаптации</li>
+          <li><strong>3</strong> разработчика в команде, которой я руководила</li>
+        </ul>
+        <div class="hero-actions"><a class="btn btn-primary" href="#featured-work">Посмотреть работы <span>↘</span></a><a class="btn" href="https://t.me/etosashenka">Обсудить проект ↗</a></div>
       </div>
       <div class="portrait-deck">
         <div class="thesis-stack" aria-hidden="true">
@@ -66,10 +92,39 @@
     <div class="marquee-strip" aria-hidden="true"><div class="marquee-strip-inner"><span>ПЕДАГОГИЧЕСКИЙ ДИЗАЙНЕР ✳ LEARNING DESIGN ✳ WEB & INTERACTIVE ✳ ОТ ИДЕИ К ПРАКТИКЕ ✳ </span><span>ПЕДАГОГИЧЕСКИЙ ДИЗАЙНЕР ✳ LEARNING DESIGN ✳ WEB & INTERACTIVE ✳ ОТ ИДЕИ К ПРАКТИКЕ ✳ </span></div></div>
   </section>
 
+  <section id="featured-work" class="featured-work" aria-labelledby="featured-title">
+    <div class="container">
+      <div class="section-heading">
+        <div><span class="eyebrow">01 / ПОРТФОЛИО</span><h2 class="section-title" id="featured-title">Три кейса для начала</h2></div>
+        <p>Адаптация, практика для продаж и тренажёр звонков. Каждый пример можно попробовать.</p>
+      </div>
+      <div class="featured-grid">
+        <article class="featured-tile">
+          <span class="format-badge">Адаптация · Skyeng</span>
+          <h3>Онбординг Skyeng</h3>
+          <p>Для новых сотрудников я разработала интерактивные модули о культуре компании и работе с данными. В демо можно пройти адаптированный для портфолио модуль.</p>
+          <a class="btn" href="demos/onboarding/index.html">Открыть демо онбординга <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="featured-tile">
+          <span class="format-badge">Обучение продаж · Articulate Rise</span>
+          <h3>Первые звонки</h3>
+          <p>Чтобы стажёры могли подготовиться к звонкам, я собрала задания на выявление потребности и работу с возражениями: примеры диалогов, практику с обратной связью и чек-листы.</p>
+          <a class="btn" href="demos/sales-onboarding/index.html#objections">Попробовать модуль про возражения <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="featured-tile">
+          <span class="format-badge">Практика · GPT-тренажёр</span>
+          <h3>Клиент на линии</h3>
+          <p>Собрала тренажёр для телемаркетологов: можно отрепетировать разговор с клиентом и отработать возражения. Для запуска нужен аккаунт ChatGPT.</p>
+          <a class="btn" href="https://chatgpt.com/g/g-693a630a343c81918497e75be2c968cf-klient-na-linii-trenazher-telemarketologa">Открыть тренажёр в ChatGPT <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- ПРОЕКТЫ -->
   <section id="projects">
     <div class="container">
-      <div class="section-heading"><div><span class="eyebrow">01 / ПОРТФОЛИО</span><h2 class="section-title">Посмотрите,<br>что я делаю.</h2></div><p>Реальные задачи, разные форматы.<br>Каждый проект можно открыть и попробовать.</p></div><div class="project-filters" role="group" aria-label="Формат проектов"><button class="filter active" data-filter="all" aria-pressed="true">Все работы</button><button class="filter" data-filter="learning" aria-pressed="false">Курсы</button><button class="filter" data-filter="web" aria-pressed="false">Лендинги</button><button class="filter" data-filter="interactive" aria-pressed="false">Интерактивы</button></div><p id="filter-status" class="sr-only" aria-live="polite"></p>
+      <div class="section-heading"><div><span class="eyebrow">КАТАЛОГ</span><h2 class="section-title">Все работы</h2></div><p>Реальные задачи, разные форматы.<br>Каждый проект можно открыть и попробовать.</p></div><div class="project-filters" role="group" aria-label="Формат проектов"><button class="filter active" data-filter="all" aria-pressed="true">Все работы</button><button class="filter" data-filter="learning" aria-pressed="false">Курсы</button><button class="filter" data-filter="web" aria-pressed="false">Лендинги</button><button class="filter" data-filter="interactive" aria-pressed="false">Интерактивы</button></div><p id="filter-status" class="sr-only" aria-live="polite"></p>
       <div class="projects-grid">
 
         <!-- Онбординг -->
@@ -232,6 +287,22 @@
   </section>
 
   <div class="container"><p class="demo-note">Демо рабочих проектов адаптированы для портфолио: внутренние данные и ссылки заменены.</p></div>
+  <section id="materials" class="work-materials" aria-labelledby="materials-title">
+    <div class="container">
+      <h2 class="section-title" id="materials-title">Забрать в работу</h2>
+      <details class="work-sheet">
+        <summary>Мини-чек-лист: как ответить на возражение</summary>
+        <ol>
+          <li>Дослушайте клиента и своими словами уточните, что его смущает.</li>
+          <li>Задайте один конкретный вопрос, чтобы не отвечать на догадку.</li>
+          <li>Дайте короткий ответ по сути. Если нужно что-то проверить, скажите об этом прямо.</li>
+          <li>Уточните, сняли ли вопрос, и договоритесь о следующем шаге.</li>
+        </ol>
+        <a href="demos/sales-onboarding/index.html#objections">Отработать на примерах в модуле <span aria-hidden="true">↗</span></a>
+      </details>
+    </div>
+  </section>
+
   <!-- ВИДЕО -->
   <section id="video">
     <div class="container">
