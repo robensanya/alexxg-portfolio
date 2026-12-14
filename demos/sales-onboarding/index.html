@@ -25,6 +25,9 @@
   </header>
   <iframe title="Выявление потребности" allowfullscreen></iframe>
   <script>
+    if (new URLSearchParams(location.search).get("from") === "landd") {
+      document.querySelector("header > a").href = "../../landd.html#projects";
+    }
     const links = [...document.querySelectorAll('nav a')];
     const frame = document.querySelector('iframe');
     function showModule() {
